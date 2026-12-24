@@ -1,7 +1,8 @@
 // Moteur d'optimisation 2D — materiau par materiau. Code pur, execute dans un Web Worker.
 import type { Material, Piece } from "../types";
 import { validatePiece } from "../validation";
-import { freeRects, guillotinePacker, maxRectsPacker, workMeter, type GuillotineFit, type GuillotineSplit, type MaxRectsFit } from "./packers";
+import { contourOffcuts, sawOffcuts } from "../cutplan";
+import { guillotinePacker, maxRectsPacker, workMeter, type GuillotineFit, type GuillotineSplit, type MaxRectsFit } from "./packers";
 import type {
   Balance, FormatCount, Item, MaterialResult, OptimizeOptions, OptimizeRequest, OptimizeResult,
   FormatChoice, Objective, Placement, Rect, SheetResult, SolutionSummary, Unplaced,
@@ -363,8 +364,9 @@ function finalizeSheets(m: Material, raw: RawSheet[]): SheetResult[] {
   return unifyIdenticalSheets(raw).map((r, i) => {
     const fmt = boughtFmt(m, r);
     const W = fmt.width - 2 * m.trim, L = fmt.length - 2 * m.trim;
-    const occupied = r.placements.map((p) => ({ x: p.x, y: p.y, w: p.w + m.kerf, h: p.h + m.kerf }));
-    const offcuts = freeRects(W, L, occupied).map((o) => ({ ...o, reusable: o.w >= reuseMin && o.h >= reuseMin }));
+    // A la scie, les chutes sont ce que laisse la sequence de coupe affichee : une chute annoncee n'est jamais recoupee.
+    const rests = m.cutType === "guillotine" ? sawOffcuts(r.placements, W, L, m.kerf) : contourOffcuts(r.placements, W, L, m.kerf);
+    const offcuts = rests.map((o) => ({ ...o, reusable: o.w >= reuseMin && o.h >= reuseMin }));
     const piecesArea = placedArea(r.placements);
     return {
       index: i + 1, width: fmt.width, length: fmt.length, usableW: W, usableL: L, price: fmt.price,

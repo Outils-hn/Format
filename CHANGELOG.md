@@ -4,6 +4,10 @@ Le numéro de version se met à jour dans `src/lib/appInfo.ts` (pied de page et 
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil.
 
+## 2.43 — 24 décembre 2026
+
+- Nouveauté : à la scie, les chutes annoncées sont celles qui restent vraiment après la séquence de coupe affichée : une chute à garder n'est plus recoupée en deux. En coupe libre, l'épaisseur de la lame est retirée tout autour des chutes.
+
 ## 2.42 — 10 décembre 2026
 
 - Nouveauté : Repère, la nouvelle appli qui colorie les pièces d'un plan PDF par tâche, apparaît dans la liste des applis.
