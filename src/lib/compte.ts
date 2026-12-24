@@ -30,7 +30,7 @@ export async function connexion(email: string, motDePasse: string): Promise<stri
     const j = await r.json();
     if (!r.ok) {
       const m = String(j.error_description ?? j.msg ?? "");
-      return /invalid login/i.test(m) ? "Email ou mot de passe incorrect." : /confirm/i.test(m) ? "Adresse email pas encore confirmée : ouvrez le lien reçu par email." : m || "Connexion impossible.";
+      return /invalid login/i.test(m) ? "Email ou mot de passe incorrect." : /confirm/i.test(m) ? "Adresse email pas encore confirmée : ouvre le lien reçu par email." : m || "Connexion impossible.";
     }
     ecrireSession(avecEcheance(j));
     return null;

@@ -164,7 +164,7 @@ export function ResultsPanel({ result, materials, linears = [], pieces = [], sta
   };
   return (
     <div className="space-y-8 p-5 md:p-6">
-      {!ok && <div role="alert" className="flex items-center gap-2 rounded-sm border border-destructive bg-destructive-soft p-3 text-sm font-semibold text-destructive"><AlertTriangle size={18} />La vérification a échoué : consultez les détails avant de découper.</div>}
+      {!ok && <div role="alert" className="flex items-center gap-2 rounded-sm border border-destructive bg-destructive-soft p-3 text-sm font-semibold text-destructive"><AlertTriangle size={18} />La vérification a échoué : consulte les détails avant de découper.</div>}
       <Banner result={displayResult} status={status} simple={!summaryOnly} typeOf={orderTypeOf} />
       {summaryOnly && <Kpis b={result.total.balance} mode={oc.mode} />}
       {!workshop && !ok && <ul className="list-disc pl-5 text-xs text-destructive">{result.errors.map((e, i) => <li key={i}>{e}</li>)}</ul>}

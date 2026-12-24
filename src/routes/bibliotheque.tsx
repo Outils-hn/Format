@@ -20,9 +20,9 @@ import { download } from "@/lib/export/common";
 export const Route = createFileRoute("/bibliotheque")({
   head: () => ({ meta: [
     { title: "Bibliothèque de matériaux — Format" },
-    { name: "description", content: "Créez et modifiez les matériaux et formats de panneaux de votre bibliothèque Format, dans votre navigateur." },
+    { name: "description", content: "Crée et modifie les matériaux et formats de panneaux de ta bibliothèque Format, dans ton navigateur." },
     { property: "og:title", content: "Bibliothèque de matériaux — Format" },
-    { property: "og:description", content: "Votre bibliothèque locale de matériaux et formats de découpe." },
+    { property: "og:description", content: "Ta bibliothèque locale de matériaux et formats de découpe." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -51,7 +51,7 @@ function LibraryPage() {
   const change = async (next: Material[]) => {
     const avant = materials;
     saveMaterials(next); setMaterials(next);
-    if (etat === "horsLigne") { saveMaterials(avant); setMaterials(avant); toast.error("Bibliothèque commune injoignable : modification annulée. Réessayez une fois la connexion revenue."); return; }
+    if (etat === "horsLigne") { saveMaterials(avant); setMaterials(avant); toast.error("Bibliothèque commune injoignable : modification annulée. Réessaie une fois la connexion revenue."); return; }
     const ok = await publierChangements(avant, next, localOnly);
     if (!ok) { saveMaterials(avant); setMaterials(avant); return; }
     // Les materiaux envoyes ne sont plus « seulement sur ce poste »

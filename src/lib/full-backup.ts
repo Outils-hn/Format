@@ -82,7 +82,7 @@ export function parseBackup(text: string, cfg: BackupConfig): ParseResult {
     return { ok: false, error: `Cette sauvegarde vient de l'appli « ${String(f.app)} », pas de « ${cfg.app} ».` };
   }
   if (typeof f.version !== "number" || f.version > BACKUP_VERSION) {
-    return { ok: false, error: "Cette sauvegarde vient d'une version plus récente de l'appli : mettez l'appli à jour." };
+    return { ok: false, error: "Cette sauvegarde vient d'une version plus récente de l'appli : mets l'appli à jour." };
   }
   if (!f.data || typeof f.data !== "object") {
     return { ok: false, error: "La sauvegarde est vide ou abîmée." };

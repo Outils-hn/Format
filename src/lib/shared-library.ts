@@ -98,7 +98,7 @@ export async function lireBibliotheque(): Promise<RemoteRow[] | null> {
 async function rpc(fn: string, args: Record<string, unknown>): Promise<{ ok: boolean; error?: string }> {
   try {
     const r = await appel(`/rest/v1/rpc/${fn}`, { method: "POST", body: JSON.stringify(args) });
-    if (!r.ok) return { ok: false, error: "La bibliothèque commune ne répond pas. Réessayez plus tard." };
+    if (!r.ok) return { ok: false, error: "La bibliothèque commune ne répond pas. Réessaie plus tard." };
     return (await r.json()) as { ok: boolean; error?: string };
   } catch { return { ok: false, error: "Pas de connexion à la bibliothèque commune." }; }
 }

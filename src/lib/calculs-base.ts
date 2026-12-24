@@ -31,7 +31,7 @@ export function chantierDe(texte: string, lire: (c: string) => string | null = (
 
 async function appel(chemin: string, init: RequestInit = {}): Promise<unknown> {
   const t = await jeton();
-  if (!t) throw new Error("Connectez-vous (compte Index) pour utiliser la base commune.");
+  if (!t) throw new Error("Connecte-toi (compte Index) pour utiliser la base commune.");
   let r: Response;
   try {
     r = await fetch(URL_BASE + chemin, { ...init, headers: { apikey: CLE, Authorization: `Bearer ${t}`, "Content-Type": "application/json", Prefer: "return=representation", ...(init.headers ?? {}) } });

@@ -42,7 +42,7 @@ export function validatePiece(p: Piece, materials: Material[]): string | null {
   const m = materials.find((x) => x.id === p.materialId);
   if (!m) return "Matériau inconnu";
   const problems = materialProblems(m);
-  if (problems.length) return `Matériau « ${m.name} » incomplet (${problems.join(", ")}) : corrigez-le dans la bibliothèque`;
+  if (problems.length) return `Matériau « ${m.name} » incomplet (${problems.join(", ")}) : corrige-le dans la bibliothèque`;
   if (p.width != null && p.width < 0) return "Largeur négative";
   if (p.height != null && p.height < 0) return "Hauteur négative";
   // 0 saisi et champ vide (ou texte illisible) : deux messages differents

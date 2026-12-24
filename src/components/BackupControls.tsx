@@ -63,7 +63,7 @@ export function BackupLink({ cfg, appName }: { cfg: BackupConfig; appName: strin
   const save = async () => {
     if (!jsonPermis()) return;
     if (downloadBackup(cfg)) {
-      setMessage({ text: "Sauvegarde téléchargée. Rangez le fichier en lieu sûr (dossier réseau, clé USB…).", error: false });
+      setMessage({ text: "Sauvegarde téléchargée. Range le fichier en lieu sûr (dossier réseau, clé USB…).", error: false });
       refresh();
     } else {
       setMessage({ text: "Le navigateur bloque l'accès aux données : sauvegarde impossible.", error: true });
@@ -118,7 +118,7 @@ export function BackupLink({ cfg, appName }: { cfg: BackupConfig; appName: strin
                 Sauvegarde du <b>{dateFr(pending.backup.createdAt)}</b> ({pending.count} élément(s)).
               </p>
               <p>
-                Elle va <b>remplacer toutes les données actuelles</b> de {appName}. Vos données actuelles seront d'abord
+                Elle va <b>remplacer toutes les données actuelles</b> de {appName}. Tes données actuelles seront d'abord
                 téléchargées dans un fichier « avant-restauration », par sécurité.
               </p>
               <div className="flex justify-end gap-2">
@@ -165,7 +165,7 @@ export function BackupReminder({ cfg, className = "bottom-4" }: { cfg: BackupCon
   return (
     <div className={`fixed left-4 z-40 flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs shadow-md print:hidden ${className}`}>
       <span className="text-muted-foreground">
-        {days === null ? "Aucune sauvegarde de vos données" : `Dernière sauvegarde ${ilYa(days)}`}
+        {days === null ? "Aucune sauvegarde de tes données" : `Dernière sauvegarde ${ilYa(days)}`}
       </span>
       <Button size="sm" className="h-6 px-2 text-xs" onClick={() => { if (downloadBackup(cfg)) setShow(false); }}>
         Sauvegarder
