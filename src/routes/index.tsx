@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Format — Optimisation de découpe 2D" },
-      { name: "description", content: "Préparez vos fiches de débit de panneaux bois, plâtre, tôle et composite. Données stockées dans votre navigateur." },
+      { name: "description", content: "Prépare tes fiches de débit de panneaux bois, plâtre, tôle et composite. Données stockées dans ton navigateur." },
       { property: "og:title", content: "Format — Optimisation de découpe 2D" },
       { property: "og:description", content: "Saisie des matériaux et pièces pour l'optimisation de débit de panneaux." },
       { property: "og:type", content: "website" },
@@ -102,7 +102,7 @@ function Index() {
     if (emptyField) {
       setCheckInputs(true);
       const n = project.pieces.filter((p) => !p.width || !p.height || !p.quantity).length;
-      toast.error(n > 1 ? `Complétez les champs entourés en rouge (${n} pièces concernées)` : "Complétez les champs entourés en rouge");
+      toast.error(n > 1 ? `Complète les champs entourés en rouge (${n} pièces concernées)` : "Complète les champs entourés en rouge");
       // Amene directement le curseur sur le premier champ a completer
       setTimeout(() => {
         const first = document.querySelector<HTMLElement>('main [aria-invalid="true"]');
@@ -112,8 +112,8 @@ function Index() {
       return;
     }
     setCheckInputs(false);
-    if (!materials.length) { toast.error("Créez d'abord un matériau dans la Bibliothèque"); return; }
-    if (!allPieces.length) { toast.error("Ajoutez des pièces avant de lancer l'optimisation"); return; }
+    if (!materials.length) { toast.error("Crée d'abord un matériau dans la Bibliothèque"); return; }
+    if (!allPieces.length) { toast.error("Ajoute des pièces avant de lancer l'optimisation"); return; }
     // Piece impossible (plus grande que le panneau, cote suspecte...) : on bloque avec la raison,
     // au lieu d'un resultat « 0 piece, 0 % » sans explication
     const impossibles = project.pieces.map((p) => ({ p, err: validatePiece(p, materials) })).filter((x) => x.err);
@@ -297,7 +297,7 @@ function Index() {
           {/* Un seul bouton pour toutes les sorties (PDF commande, PDF atelier, Excel) */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="bandeau-btn bandeau-bureau" disabled={!result || stale} title={!result ? "Lancez d'abord l'optimisation" : stale ? "Relancez d'abord : la saisie a changé depuis le calcul" : ""}><Download size={15} /> Exporter <ChevronDown size={14} className="opacity-60" /></button>
+              <button className="bandeau-btn bandeau-bureau" disabled={!result || stale} title={!result ? "Lance d'abord l'optimisation" : stale ? "Relance d'abord : la saisie a changé depuis le calcul" : ""}><Download size={15} /> Exporter <ChevronDown size={14} className="opacity-60" /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-[220px]">
               <DropdownMenuItem onSelect={exportOrder}><FileText size={15} /> PDF commande <span className="ml-auto text-xs text-muted-foreground">fournisseur</span></DropdownMenuItem>
@@ -335,7 +335,7 @@ function Index() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
               <h2 id="titre-projet" className="text-[40px] font-semibold leading-none tracking-[-0.03em]">{info.site || "Nouveau projet"}</h2>
-              <p className="mt-2 text-[13px] text-muted-foreground">{[info.taskNumber && `Tâche ${info.taskNumber}`, info.client, info.date && info.date.split("-").reverse().join(".")].filter(Boolean).join(" · ") || "Renseignez le chantier"}</p>
+              <p className="mt-2 text-[13px] text-muted-foreground">{[info.taskNumber && `Tâche ${info.taskNumber}`, info.client, info.date && info.date.split("-").reverse().join(".")].filter(Boolean).join(" · ") || "Renseigne le chantier"}</p>
             </div>
             {!editInfo && <button className="btn-ghost" onClick={() => setEditInfo(true)}><Pencil size={14} /> Modifier le chantier</button>}
           </div>
@@ -362,9 +362,9 @@ function Index() {
             <h2 id="titre-demarrage" className="text-[22px] font-semibold tracking-[-0.02em]">Pour commencer</h2>
             <ol className="mt-5 grid gap-4 sm:grid-cols-3">
               {[
-                ["Créez un matériau", "Nom, épaisseur, format du panneau et trait de coupe, une seule fois dans la Bibliothèque."],
-                ["Collez vos pièces", "Copiez les lignes dans Excel (repère, largeur, hauteur, quantité), puis « Coller depuis Excel »."],
-                ["Lancez le calcul", "Ctrl + Entrée, puis exportez le PDF de commande ou le PDF atelier."],
+                ["Crée un matériau", "Nom, épaisseur, format du panneau et trait de coupe, une seule fois dans la Bibliothèque."],
+                ["Colle tes pièces", "Copie les lignes dans Excel (repère, largeur, hauteur, quantité), puis « Coller depuis Excel »."],
+                ["Lance le calcul", "Ctrl + Entrée, puis exporte le PDF de commande ou le PDF atelier."],
               ].map(([titre, texte], i) => (
                 <li key={titre} className="rounded-xl border border-border p-4">
                   <span className="text-[13px] font-semibold tabular-nums text-signal">{i + 1}</span>
@@ -434,7 +434,7 @@ function Index() {
           )}
           {stale && (
             <div role="status" className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-accent px-4 py-3 text-sm text-accent-foreground">
-              <p><b className="font-semibold">Saisie modifiée depuis le calcul.</b> Ces résultats ne correspondent plus à la liste : relancez avant d'exporter.</p>
+              <p><b className="font-semibold">Saisie modifiée depuis le calcul.</b> Ces résultats ne correspondent plus à la liste : relance avant d'exporter.</p>
               <button className="btn-primary" onClick={run}>Relancer <span className="font-normal opacity-70">Ctrl + Entrée</span></button>
             </div>
           )}
@@ -446,7 +446,7 @@ function Index() {
                 <span className="h-8 w-12 rounded-lg border border-border hatch-waste" />
                 <span className="h-8 w-12 rounded-lg border border-border hatch-reuse" />
               </div>
-              Lancez l'optimisation pour voir les résultats
+              Lance l'optimisation pour voir les résultats
             </div>
           )}
         </section>
@@ -462,8 +462,8 @@ function Index() {
           {summary
             ? <button className="tabular-nums text-[13px] opacity-80 hover:opacity-100" onClick={() => document.getElementById("project-tab-panel")?.scrollIntoView({ behavior: "smooth", block: "start" })} title="Voir les résultats">{summary}</button>
             : <span className="tabular-nums text-[13px] opacity-70">{nbPieces} pièce{nbPieces > 1 ? "s" : ""}</span>}
-          <Button className="h-9 rounded-full bg-[oklch(0.52_0.19_40)] px-4 text-[13px] font-semibold text-white hover:bg-[oklch(0.52_0.19_40)]/90" disabled={running || (nbPieces === 0 && !result)} onClick={run} title={nbPieces === 0 && !result ? "Ajoutez d'abord des pièces" : "Raccourci : Ctrl + Entrée"}>
-            {running ? <Loader2 size={15} className="animate-spin" /> : <Play size={15} />}{running ? "Calcul…" : result ? "Relancer" : nbPieces === 0 ? "Ajoutez des pièces" : "Lancer l'optimisation"}
+          <Button className="h-9 rounded-full bg-[oklch(0.52_0.19_40)] px-4 text-[13px] font-semibold text-white hover:bg-[oklch(0.52_0.19_40)]/90" disabled={running || (nbPieces === 0 && !result)} onClick={run} title={nbPieces === 0 && !result ? "Ajoute d'abord des pièces" : "Raccourci : Ctrl + Entrée"}>
+            {running ? <Loader2 size={15} className="animate-spin" /> : <Play size={15} />}{running ? "Calcul…" : result ? "Relancer" : nbPieces === 0 ? "Ajoute des pièces" : "Lancer l'optimisation"}
           </Button>
         </div>
       </div>
@@ -475,7 +475,7 @@ function Index() {
             <span>{m.name} <span className="tabular-nums text-muted-foreground">{num(m.thickness, 1)} mm</span></span>
             <Plus size={16} />
           </Button>)}
-          {materials.length === 0 && <p className="py-4 text-sm font-medium">Créez d'abord un matériau</p>}
+          {materials.length === 0 && <p className="py-4 text-sm font-medium">Crée d'abord un matériau</p>}
         </div>
         <Button asChild variant="outline" className="btn-outline mt-4"><Link to="/bibliotheque"><Library size={15} /> {materials.length ? "Bibliothèque" : "Aller à la Bibliothèque"}</Link></Button>
       </Modal>}

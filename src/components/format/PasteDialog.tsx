@@ -55,7 +55,7 @@ export function PasteDialog({
     <Modal title="Coller depuis Excel" onClose={onClose} wide>
       {table.length === 0 ? (
         <>
-          <p className="mb-2 text-sm text-muted-foreground">Copiez des cellules dans Excel puis collez-les ici (Ctrl+V).</p>
+          <p className="mb-2 text-sm text-muted-foreground">Copie des cellules dans Excel puis colle-les ici (Ctrl+V).</p>
           <textarea autoFocus className="input-tech mono h-48 py-2" value={text} onChange={(e) => setText(e.target.value)}
             placeholder={"Repère\tMatériau\tLargeur\tHauteur\tQuantité\nA1\tMDF\t600\t400\t2"} />
         </>

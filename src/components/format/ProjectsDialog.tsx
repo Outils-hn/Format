@@ -51,7 +51,7 @@ export function ProjectsDialog({
         </div>
         {corb && (
           <ul className="mt-2 space-y-1 rounded border border-dashed border-border p-2">
-            <li className="text-xs text-muted-foreground">Corbeille : vos calculs retirés depuis moins de 30 jours.</li>
+            <li className="text-xs text-muted-foreground">Corbeille : tes calculs retirés depuis moins de 30 jours.</li>
             {corb.length === 0 && <li className="py-1 text-center text-xs text-muted-foreground">Corbeille vide.</li>}
             {corb.map((c) => (
               <li key={c.id} className="flex items-center gap-2">
@@ -102,7 +102,7 @@ export function ProjectsDialog({
             </button>
             <button className="btn-danger h-8 px-2" aria-label="Supprimer"
               onClick={async () => {
-                if (!await confirmer({ titre: "Supprimer le projet", message: `« ${p.info.site || "Sans nom"} » sera supprimé de ce navigateur. Pensez à l'exporter (.json) si vous voulez le garder.`, ok: "Supprimer", danger: true })) return;
+                if (!await confirmer({ titre: "Supprimer le projet", message: `« ${p.info.site || "Sans nom"} » sera supprimé de ce navigateur. Pense à l'exporter (.json) si tu veux le garder.`, ok: "Supprimer", danger: true })) return;
                 deleteProject(p.id); setProjects(listProjects());
               }}>
               <Trash2 size={14} />

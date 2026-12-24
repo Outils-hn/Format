@@ -78,7 +78,7 @@ describe("Entry sections", () => {
   });
   it("shows only the empty message when there are no rows", () => {
     render(<PiecesCard pieces={[]} materials={materials} onChange={() => {}} linears={[]} onLinearsChange={() => {}} />);
-    expect(screen.getByText("Ajoutez des pièces ou un linéaire")).toBeInTheDocument();
+    expect(screen.getByText("Ajoute des pièces ou un linéaire")).toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
   });
 

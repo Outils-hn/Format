@@ -40,7 +40,7 @@ export function ConnexionDialog() {
   const lien = "underline underline-offset-2 hover:text-foreground";
   return (
     <Modal title="Connexion" onClose={() => fermer(false)}>
-      <p className="text-sm text-muted-foreground">La consultation est libre. Pour modifier la bibliothèque commune, connectez-vous avec votre compte Index (mêmes email et mot de passe).</p>
+      <p className="text-sm text-muted-foreground">La consultation est libre. Pour modifier la bibliothèque commune, connecte-toi avec ton compte Index (mêmes email et mot de passe).</p>
       <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); void valider(); }}>
         <label className="block text-sm">Email
           <input autoFocus type="email" autoComplete="username" className="input-tech mt-1" value={email} onChange={(e) => setEmail(e.target.value)} />

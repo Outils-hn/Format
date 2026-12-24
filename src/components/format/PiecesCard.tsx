@@ -59,7 +59,7 @@ export function PiecesCard({
   const fichierRef = useRef<HTMLInputElement>(null);
   const importerFichier = async (f: File | undefined) => {
     if (!f) return;
-    if (!estTableur(f)) { toast.error("Fichier non reconnu : déposez un fichier Excel (.xlsx) ou .csv"); return; }
+    if (!estTableur(f)) { toast.error("Fichier non reconnu : dépose un fichier Excel (.xlsx) ou .csv"); return; }
     try {
       const t = await lireFichierTableur(f);
       if (!t.trim()) { toast.error("La première feuille du fichier est vide"); return; }
@@ -95,7 +95,7 @@ export function PiecesCard({
 
   const copy = async () => {
     await navigator.clipboard.writeText(piecesToTsv(visiblePieces, materials));
-    toast.success("Liste copiée — collez-la dans Excel");
+    toast.success("Liste copiée — colle-la dans Excel");
   };
 
   return (
@@ -103,7 +103,7 @@ export function PiecesCard({
       onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setSurvol(true); } }}
       onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setSurvol(false); }}
       onDrop={(e) => { e.preventDefault(); setSurvol(false); void importerFichier(e.dataTransfer.files[0]); }}>
-      {survol && <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-background/85 text-sm font-semibold">Déposez le fichier Excel pour importer ses pièces</div>}
+      {survol && <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-background/85 text-sm font-semibold">Dépose le fichier Excel pour importer ses pièces</div>}
       <div className="px-4 py-3 border-b border-border">
         <h2 className="card-title">Pièces à découper</h2>
         {(subtitle || settings) && <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -114,7 +114,7 @@ export function PiecesCard({
       {settingsOpen && settings}
         <div className="flex flex-wrap gap-2 border-b border-border px-4 py-3">
           <Button variant="outline" size="sm" className="btn-outline" onClick={() => { setTexteFichier(""); setPasting(true); }}><ClipboardPaste size={14} /> Coller depuis Excel</Button>
-          <Button variant="outline" size="sm" className="btn-outline" title="Ou glissez le fichier sur ce cadre" onClick={() => fichierRef.current?.click()}><FileSpreadsheet size={14} /> Importer un fichier Excel</Button>
+          <Button variant="outline" size="sm" className="btn-outline" title="Ou glisse le fichier sur ce cadre" onClick={() => fichierRef.current?.click()}><FileSpreadsheet size={14} /> Importer un fichier Excel</Button>
           <input ref={fichierRef} type="file" accept={EXTENSIONS_TABLEUR} hidden aria-label="Fichier Excel à importer"
             onChange={(e) => { void importerFichier(e.target.files?.[0]); e.target.value = ""; }} />
           <Button variant="outline" size="sm" className="btn-outline" onClick={copy} disabled={!visiblePieces.length}><ClipboardCopy size={14} /> Copier pour Excel</Button>
@@ -271,7 +271,7 @@ export function PiecesCard({
           </table>
           </div>
         )}
-        {visiblePieces.length === 0 && visibleLinears.length === 0 && <p className="px-4 py-10 text-center text-sm text-muted-foreground">Ajoutez des pièces ou un linéaire</p>}
+        {visiblePieces.length === 0 && visibleLinears.length === 0 && <p className="px-4 py-10 text-center text-sm text-muted-foreground">Ajoute des pièces ou un linéaire</p>}
       </div>
       {/* Le detail de chaque piece impossible, lisible sans survoler la ligne */}
       {visiblePieces.some((p) => validatePiece(p, materials)) && (

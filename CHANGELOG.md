@@ -4,6 +4,10 @@ Le numéro de version se met à jour dans `src/lib/appInfo.ts` (pied de page et 
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil.
 
+## 2.45 — 24 décembre 2026
+
+- Nouveauté : l'appli te tutoie partout, comme les autres.
+
 ## 2.44 — 24 décembre 2026
 
 - Nouveauté : messages plus justes quand une dimension est à 0 ou illisible, dates des PDF écrites comme dans les autres applis (24.12.2026), voile plus sombre derrière les fenêtres en thème sombre, et le guide de démarrage n'apparaît plus un instant avant le chargement de la bibliothèque.
