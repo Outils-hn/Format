@@ -40,7 +40,7 @@ function resolveColor(cssVar: string): RGB {
   return [d[0]!, d[1]!, d[2]!];
 }
 
-const fmtDate = (iso: string) => iso.split("-").reverse().join("/");
+const fmtDate = (iso: string) => iso.split("-").reverse().join(".");
 
 export type TableColumn = { h: string; w: number; right?: boolean; positionPairs?: boolean };
 

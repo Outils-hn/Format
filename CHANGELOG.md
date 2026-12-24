@@ -4,6 +4,10 @@ Le numéro de version se met à jour dans `src/lib/appInfo.ts` (pied de page et 
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil.
 
+## 2.44 — 24 décembre 2026
+
+- Nouveauté : messages plus justes quand une dimension est à 0 ou illisible, dates des PDF écrites comme dans les autres applis (24.12.2026), voile plus sombre derrière les fenêtres en thème sombre, et le guide de démarrage n'apparaît plus un instant avant le chargement de la bibliothèque.
+
 ## 2.43 — 24 décembre 2026
 
 - Nouveauté : à la scie, les chutes annoncées sont celles qui restent vraiment après la séquence de coupe affichée : une chute à garder n'est plus recoupée en deux. En coupe libre, l'épaisseur de la lame est retirée tout autour des chutes.

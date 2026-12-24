@@ -36,7 +36,7 @@ export function ConfirmHost() {
   if (!demande) return null;
   const { d } = demande;
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center bg-foreground/30 p-4 pt-24" onMouseDown={() => fermer(false)}>
+    <div className="fixed inset-0 z-[70] flex items-start justify-center bg-black/40 p-4 pt-24" onMouseDown={() => fermer(false)}>
       <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-titre" aria-describedby="confirm-message"
         className="card-tech w-full max-w-md p-5" onMouseDown={(e) => e.stopPropagation()}>
         <h2 id="confirm-titre" className="text-base font-semibold">{d.titre}</h2>
