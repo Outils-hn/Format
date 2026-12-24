@@ -64,7 +64,7 @@ export function statusTitle(s?: MaterialStatus): string {
 
 export function statusSuffix(s?: MaterialStatus): string {
   if (s?.status !== "ordered") return "";
-  const d = s.orderDate ? new Date(s.orderDate + "T00:00").toLocaleDateString("fr-FR") : "";
+  const d = s.orderDate ? new Date(s.orderDate + "T00:00").toLocaleDateString("fr-CH", { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
   const parts = [d && `commande du ${d}`, s.supplier, s.orderNumber && `n° ${s.orderNumber}`].filter(Boolean);
   return parts.length ? ` - ${parts.join(", ")}` : "";
 }

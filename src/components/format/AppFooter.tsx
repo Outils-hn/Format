@@ -38,7 +38,7 @@ export function AppFooter({ aboveLaunchBar = false }: { aboveLaunchBar?: boolean
       {/* En bas a gauche, a cote de la pastille de calcul (centree) */}
       <BackupReminder cfg={BACKUP_CONFIG} className="bottom-5" />
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-foreground/30 print:hidden" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 print:hidden" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-card p-6 text-left shadow-lg print:hidden">
           <Dialog.Title className="mb-5 text-sm font-semibold text-foreground">À propos</Dialog.Title>
           <div className="mb-4 flex items-center gap-3">

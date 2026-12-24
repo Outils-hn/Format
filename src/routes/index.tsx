@@ -49,6 +49,8 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [ready, setReady] = useState(false);
+  // Bibliotheque de l'equipe lue (ou injoignable) : avant, on ne sait pas encore si elle est vide
+  const [bibliothequeLue, setBibliothequeLue] = useState(false);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [project, setProject] = useState<Project>(newProject);
   // Champs du chantier ouverts seulement pour un projet sans nom, ou a la demande
@@ -175,7 +177,7 @@ function Index() {
     void lireBibliotheque().then((remote) => {
       if (!remote) return;
       setMaterials((cur) => { const f = fusionner(cur, remote, usedMaterialIds()); noterSynchro(f.known); return f.materials; });
-    });
+    }).finally(() => setBibliothequeLue(true));
     const cur = loadCurrent();
     if (cur) setProject(cur);
     else { const c = chantierAccueil(); if (c) setProject((p) => ({ ...p, info: { ...p.info, site: p.info.site || c } })); }
@@ -355,7 +357,7 @@ function Index() {
         </section>
 
         {/* Premier lancement (bibliotheque vide) : on explique par ou commencer */}
-        {ready && materials.length === 0 && (
+        {ready && bibliothequeLue && materials.length === 0 && (
           <section aria-labelledby="titre-demarrage" className="card-tech px-6 py-8">
             <h2 id="titre-demarrage" className="text-[22px] font-semibold tracking-[-0.02em]">Pour commencer</h2>
             <ol className="mt-5 grid gap-4 sm:grid-cols-3">
