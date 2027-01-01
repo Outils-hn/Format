@@ -1,0 +1,3 @@
+[commande] page.waitForEvent: Timeout 60000ms exceeded while waiting for event "download"
+[atelier] page.waitForEvent: Timeout 60000ms exceeded while waiting for event "download"
+[sombre] page.waitForEvent: Timeout 60000ms exceeded while waiting for event "download"

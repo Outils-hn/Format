@@ -1,0 +1,37 @@
+NOTE detail [01-projet-avant-calcul] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [01-projet-avant-calcul] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [02-projet-resultats-materiau1] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [02-projet-resultats-materiau1] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [02b-ecran-apres-calcul] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [02b-ecran-apres-calcul] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [02c-menu-exporter] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [02c-menu-exporter] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [02d-selecteur-applis] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [02d-selecteur-applis] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [02d-selecteur-applis] chevauchement button.block.w-full « C1 — 486 × 1'250 mm — Con » / a.relative.flex « LinearMise en barre »
+NOTE detail [02d-selecteur-applis] chevauchement button.block.w-full « C1 — 486 × 1'250 mm — Con » / a.relative.flex « FormatDébit de panneaux »
+NOTE detail [02d-selecteur-applis] chevauchement button.block.w-full « C1 — 486 × 1'250 mm — Con » / a.relative.flex « JointDilatation et joints »
+NOTE detail [02d-selecteur-applis] chevauchement button.block.w-full « C1 — 486 × 1'250 mm — Con » / a.relative.flex « MassePoids des éléments »
+NOTE detail [02d-selecteur-applis] chevauchement button.block.w-full « C1 — 486 × 1'250 mm — Con » / a.relative.flex « MembraneÉtanchéité »
+NOTE detail [02d-selecteur-applis] chevauchement button.block.w-full « C1 — 486 × 1'250 mm — Con » / a.relative.flex « StrateÉpaisseurs d'isolat »
+NOTE detail [02d-selecteur-applis] chevauchement button.block.w-full « C1 — 839,5 × 1'250 mm — C » / a.relative.flex « RepèreSynoptique des plan »
+NOTE detail [03-synthese] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [03-synthese] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [04-mode-atelier-resultats] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [04-mode-atelier-resultats] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [05-bibliotheque] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [06-fenetre-materiau] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [06-fenetre-materiau] chevauchement button.inline-flex.items-center « Exporter la bibliothèque  » / button.btn-ghost.h-7 «  »
+NOTE detail [06-fenetre-materiau] chevauchement button.inline-flex.items-center «  » / input.input-num «  »
+NOTE detail [07-mobile] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [07-mobile] hors ecran input.input-num.w-full : 12,5
+NOTE detail [07-mobile] hors ecran button.inline-flex.items-center : 
+NOTE detail [07-mobile] hors ecran input.input-num.w-24 : 2'500
+NOTE detail [07-mobile] hors ecran input.input-num.w-20 : 200
+NOTE detail [07-mobile] chevauchement a.bandeau-onglet « Bibliothèque » / button.bandeau-icone.bandeau-mobile «  »
+NOTE detail [07-mobile] chevauchement a.bandeau-onglet « Bibliothèque » / button.bandeau-btn « Se connecter »
+NOTE detail [07-mobile] chevauchement input.entry-label-input.input-tech «  » / button.inline-flex.items-center « Lancer l'optimisation »
+NOTE detail [08-mode-sombre] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [08-mode-sombre] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [09-mode-sombre-synthese] libelle sur 2 lignes button.bandeau-btn.bandeau-bureau : Mes projets
+NOTE detail [09-mode-sombre-synthese] libelle sur 2 lignes button.bandeau-btn : Se connecter
